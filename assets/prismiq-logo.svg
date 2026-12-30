@@ -1,42 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="prismiq logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="prismiq logo">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#090D16"/>
+    <clipPath id="cyanClip">
+      <path d="M 486.9 268.5 Q 512.0 252.0 537.1 268.5 L 656.9 347.5 Q 682.0 364.0 682.0 394.0 L 682.0 558.0 Q 682.0 588.0 656.9 604.5 L 537.1 683.5 Q 512.0 700.0 486.9 683.5 L 367.1 604.5 Q 342.0 588.0 342.0 558.0 L 342.0 394.0 Q 342.0 364.0 367.1 347.5 Z"/>
+    </clipPath>
+    <clipPath id="emeraldClip">
+      <path d="M 499.2 212.9 Q 524.0 200.0 548.7 213.2 L 743.3 316.8 Q 768.0 330.0 768.0 358.0 L 768.0 498.0 Q 768.0 526.0 744.2 540.8 L 659.8 593.2 Q 636.0 608.0 611.5 594.4 L 452.5 505.6 Q 428.0 492.0 428.0 464.0 L 428.0 278.0 Q 428.0 250.0 452.8 237.1 Z"/>
+    </clipPath>
+    <linearGradient id="indigoGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#696DF4"/>
+      <stop offset="100%" stop-color="#6365EF"/>
     </linearGradient>
-    <linearGradient id="layerIndigo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#4F46E5"/>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2FC0EA"/>
+      <stop offset="100%" stop-color="#20B7E4"/>
     </linearGradient>
-    <linearGradient id="layerCyan" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#67E8F9"/>
-      <stop offset="100%" stop-color="#0891B2"/>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17B889"/>
+      <stop offset="100%" stop-color="#11A678"/>
     </linearGradient>
-    <linearGradient id="layerEmerald" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#059669"/>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFA914"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
 
-  <!-- Rounded icon container -->
-  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- Full-bleed midnight slate background matching prismiq-logo.jpg -->
+  <rect width="1024" height="1024" fill="#0C101A"/>
 
-  <!-- Three overlapping translucent inspection panes (no triangle/beam motif) -->
-  <!-- Back pane: emerald -->
-  <rect x="218" y="102" width="194" height="194" rx="46" fill="url(#layerEmerald)" fill-opacity="0.72"/>
+  <!-- Back layer: Indigo slanted stem completing abstract geometric 'p' -->
+  <path d="M 256.0 448.0 Q 256.0 420.0 280.5 406.5 L 401.5 339.5 Q 426.0 326.0 426.0 354.0 L 426.0 710.0 Q 426.0 738.0 401.5 751.5 L 280.5 818.5 Q 256.0 832.0 256.0 804.0 Z" fill="url(#indigoGrad)"/>
 
-  <!-- Middle pane: cyan -->
-  <rect x="176" y="138" width="194" height="194" rx="46" fill="url(#layerCyan)" fill-opacity="0.78"/>
+  <!-- Middle layer: Cyan isometric hexagon (translucent over indigo stem) -->
+  <path d="M 486.9 268.5 Q 512.0 252.0 537.1 268.5 L 656.9 347.5 Q 682.0 364.0 682.0 394.0 L 682.0 558.0 Q 682.0 588.0 656.9 604.5 L 537.1 683.5 Q 512.0 700.0 486.9 683.5 L 367.1 604.5 Q 342.0 588.0 342.0 558.0 L 342.0 394.0 Q 342.0 364.0 367.1 347.5 Z" fill="url(#cyanGrad)" fill-opacity="0.95"/>
 
-  <!-- Front vertical stem completing an abstract geometric 'p' -->
-  <rect x="116" y="138" width="66" height="278" rx="33" fill="url(#layerIndigo)"/>
+  <!-- Darker teal vertical overlap where cyan crosses the indigo stem -->
+  <g clip-path="url(#cyanClip)">
+    <path d="M 256.0 448.0 Q 256.0 420.0 280.5 406.5 L 401.5 339.5 Q 426.0 326.0 426.0 354.0 L 426.0 710.0 Q 426.0 738.0 401.5 751.5 L 280.5 818.5 Q 256.0 832.0 256.0 804.0 Z" fill="#1EA9C9" fill-opacity="0.45"/>
+  </g>
 
-  <!-- Front glass frame ring / viewfinder lens -->
-  <rect x="116" y="138" width="218" height="218" rx="52" fill="none" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="18"/>
+  <!-- Top layer: Emerald isometric hexagon -->
+  <path d="M 499.2 212.9 Q 524.0 200.0 548.7 213.2 L 743.3 316.8 Q 768.0 330.0 768.0 358.0 L 768.0 498.0 Q 768.0 526.0 744.2 540.8 L 659.8 593.2 Q 636.0 608.0 611.5 594.4 L 452.5 505.6 Q 428.0 492.0 428.0 464.0 L 428.0 278.0 Q 428.0 250.0 452.8 237.1 Z" fill="url(#emeraldGrad)" fill-opacity="0.95"/>
 
-  <!-- Crisp negative-space aperture cutout hint -->
-  <rect x="178" y="200" width="94" height="94" rx="28" fill="#0B0F19" fill-opacity="0.88"/>
+  <!-- Brighter teal-emerald inner overlap where emerald crosses cyan -->
+  <g clip-path="url(#emeraldClip)">
+    <path d="M 486.9 268.5 Q 512.0 252.0 537.1 268.5 L 656.9 347.5 Q 682.0 364.0 682.0 394.0 L 682.0 558.0 Q 682.0 588.0 656.9 604.5 L 537.1 683.5 Q 512.0 700.0 486.9 683.5 L 367.1 604.5 Q 342.0 588.0 342.0 558.0 L 342.0 394.0 Q 342.0 364.0 367.1 347.5 Z" fill="#1DC29D" fill-opacity="0.32"/>
+  </g>
 
-  <!-- Single amber inspection-focus diamond (caught bug/highlight) -->
-  <rect x="210" y="232" width="30" height="30" rx="7" transform="rotate(45 225 247)" fill="#F59E0B"/>
+  <!-- Inner dark hexagon aperture cutout -->
+  <path d="M 490.8 375.3 Q 512.0 364.0 533.2 375.3 L 576.8 398.7 Q 598.0 410.0 598.0 434.0 L 598.0 478.0 Q 598.0 502.0 576.8 513.3 L 533.2 536.7 Q 512.0 548.0 490.8 536.7 L 447.2 513.3 Q 426.0 502.0 426.0 478.0 L 426.0 434.0 Q 426.0 410.0 447.2 398.7 Z" fill="#0C101A"/>
+
+  <!-- Single amber focus diamond -->
+  <path d="M 503.9 433.1 Q 511.0 426.0 518.1 433.1 L 533.9 448.9 Q 541.0 456.0 533.9 463.1 L 518.1 478.9 Q 511.0 486.0 503.9 478.9 L 488.1 463.1 Q 481.0 456.0 488.1 448.9 Z" fill="url(#amberGrad)"/>
 </svg>
