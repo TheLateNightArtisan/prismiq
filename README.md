@@ -75,7 +75,7 @@ Run prismiq on this repo, check the code and tests, and launch the app to captur
 
 ## Output Report Structure
 
-Each run produces `qa_report/report.md` and `qa_report/screenshots/`:
+Each run produces `qa_report/report.md` and `qa_report/screenshots/` (see a synthetic [sample report](examples/sample-report.md)):
 1. **Test Summary** — target info, environment, auth coverage (pre-login vs. post-login), pass/fail/blocked counts
 2. **Executive Summary & Top Issues** — sorted by severity (`Critical`, `High`, `Medium`, `Low`, `Info`)
 3. **Detailed Test Cases** — Steps, **Expected vs. Observed**, Status, Severity, and embedded screenshots
