@@ -47,12 +47,12 @@ Clone or copy this folder into your skills directory:
 
 ```bash
 # Global (all projects)
-mkdir -p ~/.gemini/skills/prismiq
-cp SKILL.md ~/.gemini/skills/prismiq/SKILL.md
+mkdir -p ~/.gemini/config/skills/prismiq
+cp SKILL.md ~/.gemini/config/skills/prismiq/SKILL.md
 
 # Single workspace/project
-mkdir -p .gemini/skills/prismiq
-cp SKILL.md .gemini/skills/prismiq/SKILL.md
+mkdir -p .agents/skills/prismiq
+cp SKILL.md .agents/skills/prismiq/SKILL.md
 ```
 
 ---
