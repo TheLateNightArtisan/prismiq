@@ -23,6 +23,7 @@ Load only the workflow file(s) needed for the current target and phase:
 | Website / Web App | `workflows/web-qa.md` | Multi-viewport (`1440x900`, `820x1180`, `390x844`), role/route/API matrix, headers/TLS/cookies, optional `axe-core` JSON, `context.json` |
 | Android APK (`.apk`) | `workflows/apk-qa.md` | `adb`/API-level/density discovery, static manifest hygiene, `logcat`, `uiautomator`, `screencap`, permissions, rotation, font scaling, process death, deep links, offline |
 | Source Codebase / Repo | `workflows/codebase-qa.md` | Read-only build/typecheck/lint/test/dep audit, `file:line` vibe-code/mock/auth/validation review, redacted secret scan, copy/i18n/a11y, optional live startup |
+| Sandboxed / Headless Agents | `workflows/sandbox-handoff.md` | Capability modes (Full / Headless / Code-Only) & two-pass collect-locally → analyze-in-sandbox handoff (Codex, Kiro, Claude Code, CI) |
 | Triage, Report & Export | `workflows/reporting.md` | Failure classification, root-cause deduplication, `results.json` schema, Markdown report generation, optional exporter instructions |
 | Main Report Template | `templates/report.md` | Full QA report structure with verdict, limitations, defect register, and detailed test cases |
 | Defect Card Template | `templates/bug-report.md` | Deduplicated defect card (`DEF-000`) linking affected `TC-ID`s |

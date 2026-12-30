@@ -85,6 +85,21 @@ mkdir -p .agents/skills
 cp -r prismiq .agents/skills/prismiq
 ```
 
+### Multi-Agent & Sandboxed Tools (Claude Code, Codex, Kiro)
+Use the zero-dependency POSIX installer to install for other agents without duplicating rules:
+
+```bash
+# Choose: antigravity | claude | codex | kiro | all
+# Scope: global | workspace (add --dry-run to preview)
+./scripts/install.sh --target claude --scope global
+./scripts/install.sh --target codex --scope workspace
+./scripts/install.sh --target kiro --scope workspace
+./scripts/install.sh --target all --scope global
+```
+
+- **Adapters:** `adapters/AGENTS.md` (Codex / generic agent pointer) and `adapters/kiro-prismiq.md` (Kiro manual steering file)
+- **Sandboxed / no browser or emulator?** Load `workflows/sandbox-handoff.md` to run static/codebase checks safely, mark live cases `BLOCKED` / `NOT RUN`, and generate `qa_report/local-evidence-steps.md` for a two-pass collect-locally → analyze-in-sandbox workflow.
+
 ---
 
 ## Usage (Simple Prompts)
