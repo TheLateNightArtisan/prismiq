@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="prismiq logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="layerIndigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="layerCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="layerEmerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded icon container -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+
+  <!-- Three overlapping translucent inspection panes (no triangle/beam motif) -->
+  <!-- Back pane: emerald -->
+  <rect x="218" y="102" width="194" height="194" rx="46" fill="url(#layerEmerald)" fill-opacity="0.72"/>
+
+  <!-- Middle pane: cyan -->
+  <rect x="176" y="138" width="194" height="194" rx="46" fill="url(#layerCyan)" fill-opacity="0.78"/>
+
+  <!-- Front vertical stem completing an abstract geometric 'p' -->
+  <rect x="116" y="138" width="66" height="278" rx="33" fill="url(#layerIndigo)"/>
+
+  <!-- Front glass frame ring / viewfinder lens -->
+  <rect x="116" y="138" width="218" height="218" rx="52" fill="none" stroke="#F8FAFC" stroke-opacity="0.92" stroke-width="18"/>
+
+  <!-- Crisp negative-space aperture cutout hint -->
+  <rect x="178" y="200" width="94" height="94" rx="28" fill="#0B0F19" fill-opacity="0.88"/>
+
+  <!-- Single amber inspection-focus diamond (caught bug/highlight) -->
+  <rect x="210" y="232" width="30" height="30" rx="7" transform="rotate(45 225 247)" fill="#F59E0B"/>
+</svg>
