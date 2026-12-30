@@ -102,18 +102,60 @@ Use the zero-dependency POSIX installer to install for other agents without dupl
 
 ---
 
-## Usage (Simple Prompts)
+## Usage (Copy-Paste Prompt Samples)
 
+Replace the `<PLACEHOLDER>` values and paste any template straight into your agent. All runs write strictly under `qa_report/` and never modify your app source code.
+
+### 1. Website / Web App (Pre-Login + Post-Login)
 ```text
-Run prismiq on https://example.com and generate a full QA report across desktop, tablet, and mobile viewports. Ask me if login is needed so you can test after-login flows too.
+Run prismiq on <https://staging.example.com> (environment: <staging | prod | local>).
+Viewports: desktop (1440x900), tablet (820x1180), and mobile (390x844).
+Pre-login scope: <landing page, pricing, signup/login validation, broken links, headers/cookies, mobile layout, copy/typos>.
+Post-login scope: <dashboard, search/filter, profile/settings, CRUD flows, logout/back-button guard>.
+Auth handling: test all pre-login screens first, then pause and ask me before post-login (do not bypass login, 2FA/OTP, SSO, or CAPTCHA).
+Write safety: <read-only GET/HEAD only (prod) | synthetic writes tagged prismiq-test-<timestamp> (staging/local)>.
+Output: qa_report/report.md with screenshots, Expected vs. Observed cases, semantic-input checks (e.g. birth year 1, "1e3"), and deduplicated defect cards.
 ```
 
+### 2. Android APK (Static + Live Device / Emulator)
 ```text
-Use prismiq on /path/to/app.apk focusing on UI, copy/typos, vibe-code bugs, permissions, and post-login flows.
+Run prismiq on </path/to/app.apk> (environment: <staging | test>).
+Target device: <attached emulator/device via adb>.
+Pre-login scope: <cold/warm launch, onboarding, login/signup validation, back button, manifest/permission hygiene>.
+Post-login scope: <home/tabs, settings, profile, search/filter, CRUD flows, logout clearing back-stack>.
+Auth handling: run static APK checks and pre-login flows first, then pause and ask me to sign in (or handle OTP/2FA/CAPTCHA) so you can resume post-login in the same report.
+Edge checks: permission deny/revoke, portrait/landscape rotation, font scaling, process death, deep links, and offline handling.
+Output: qa_report/report.md with screenshots, redacted logcat findings, and deduplicated defects.
 ```
 
+### 3. Source Codebase / Repository (Read-Only Audit + Optional Live UI)
 ```text
-Run prismiq on this repo, check the code and tests without modifying source files, and launch the app locally if safe to capture UI screenshots.
+Run prismiq on </path/to/repo> (branch: <main | dev>).
+Do NOT modify target source files or dependencies; write all artifacts under qa_report/.
+Static checks: build, typecheck, lint, existing tests, dependency audit, redacted secret scan, validation/auth guards, placeholder/TODO copy, and vibe-code glitch scan.
+Live UI check: <yes — start dev server locally on http://localhost:PORT and capture 1440/820/390 screenshots | no — static audit only>.
+Pre-login vs. post-login: <public routes only | pause and ask me if login is needed>.
+Output: qa_report/report.md with file:line evidence and prioritized fixes.
+```
+
+### 4. Sandboxed / Offline Agents (Codex Web, Kiro without Browser / Emulator)
+```text
+Run prismiq in sandbox mode (workflows/sandbox-handoff.md) on </path/to/repo> (and/or </path/to/app.apk>).
+Do not modify source code. Run all available static/codebase/manifest checks, mark unexecuted live UI/device cases as BLOCKED or NOT RUN (never fabricate PASS/FAIL), and generate qa_report/local-evidence-steps.md so I can collect screenshots/logs locally and send them back for Pass 2.
+```
+
+### 5. All-in-One Template (URL + Repo + APK)
+```text
+Run prismiq with:
+- Web URL: <https://staging.example.com> (env: <staging | prod | local>)
+- Repo path: </path/to/repo>
+- APK path: </path/to/app.apk | N/A>
+- Pre-login checks: <public routes, forms, validation, copy/typos, responsive layout, headers/manifest>
+- Post-login checks: <core flows, roles (user/admin), CRUD with synthetic data, logout/session guard>
+- Auth policy: <pause and ask me at login/2FA/SSO/CAPTCHA | use env var TEST_USER_EMAIL / TEST_USER_PASSWORD>
+- Write policy: <read-only only | allow staging writes tagged prismiq-test-<timestamp>>
+- Extra focus: <semantic/parser inputs (birth year 1, "1e3", 2026-02-31), accessibility, vibe-code bugs>
+Generate qa_report/discovery.md, qa_report/report.md, screenshots, and optional qa_report/results.json.
 ```
 
 ---
